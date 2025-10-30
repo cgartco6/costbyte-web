@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CostByte - AI-Powered Job Application Platform</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #10b981;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --gray: #6b7280;
+            --danger: #ef4444;
+            --success: #10b981;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background-color: #0da271;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .section-title p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background-color: var(--dark);
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            text-align: center;
+            padding: 120px 0;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* How It Works */
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+
+        /* Pricing Section */
+        .pricing-card {
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 20px 0;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: var(--gray);
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .pricing-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        /* Application Form */
+        .application-form {
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 40px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #d1d5db;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #374151;
+            color: #9ca3af;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                right: 0;
+                top: 70px;
+                background-color: white;
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                transform: translateY(-150%);
+                transition: transform 0.5s ease;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+            }
+
+            .nav-links li {
+                margin: 15px 0;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hamburger.active div:nth-child(1) {
+                transform: rotate(-45deg) translate(-5px, 6px);
+            }
+
+            .hamburger.active div:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active div:nth-child(3) {
+                transform: rotate(45deg) translate(-5px, -6px);
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">Cost<span>Byte</span></a>
+                <ul class="nav-links">
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#apply" class="btn">Get Started</a></li>
+                </ul>
+                <div class="hamburger">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>AI-Powered Job Applications for South Africa</h1>
+            <p>Let our advanced AI agents handle your job search, application process, and resume optimization while you focus on preparing for interviews.</p>
+            <a href="#apply" class="btn btn-secondary">Start Your Job Search</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Powerful AI Features</h2>
+                <p>Our synthetic intelligence platform automates every aspect of your job search</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI Resume Optimization</h3>
+                    <p>Our AI scans and rewrites your resume to match job requirements, increasing your chances of getting noticed.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Smart Job Matching</h3>
+                    <p>AI continuously scans job listings across all 9 South African provinces, matching you with the perfect opportunities.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <h3>Automated Applications</h3>
+                    <p>AI automatically sends your optimized resume and cover letter to matching job offers from companies and agencies.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Military-Grade Security</h3>
+                    <p>Your data is protected with enterprise-level security, encryption, and anti-fraud measures.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Continuous Monitoring</h3>
+                    <p>Our AI continuously searches for new job opportunities and provides detailed reporting on your application status.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💼</div>
+                    <h3>Employment Timeline</h3>
+                    <p>Set your expected employment date, and we'll prioritize opportunities that match your timeline.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" style="background-color: #f3f4f6;">
+        <div class="container">
+            <div class="section-title">
+                <h2>How CostByte Works</h2>
+                <p>Our AI-powered platform simplifies your job search in four easy steps</p>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Upload Your Resume</h3>
+                    <p>Submit your current CV or resume through our secure platform.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>AI Optimization</h3>
+                    <p>Our AI scans, rewrites, and enhances your resume for maximum impact.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Job Matching</h3>
+                    <p>AI searches thousands of job listings across South Africa to find your perfect match.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Automated Applications</h3>
+                    <p>We automatically apply to relevant positions and keep you updated on progress.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing">
+        <div class="container">
+            <div class="section-title">
+                <h2>Simple, Transparent Pricing</h2>
+                <p>One flat fee for unlimited job applications until you're employed</p>
+            </div>
+            <div class="pricing-card">
+                <h3>Premium Job Search</h3>
+                <div class="price">R499 <span>one-time payment</span></div>
+                <ul class="pricing-features">
+                    <li>AI Resume Scanning & Rewriting</li>
+                    <li>Custom Cover Letter Generation</li>
+                    <li>Job Matching Across All 9 Provinces</li>
+                    <li>Automated Application Submission</li>
+                    <li>Continuous Job Search</li>
+                    <li>Employment Timeline Management</li>
+                    <li>Military-Grade Security</li>
+                    <li>Priority Support</li>
+                </ul>
+                <a href="#apply" class="btn">Get Started Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application Form -->
+    <section id="apply" style="background-color: #f3f4f6;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Start Your AI-Powered Job Search</h2>
+                <p>Complete the form below and upload your resume to get started</p>
+            </div>
+            <div class="application-form">
+                <form id="jobApplicationForm">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" class="form-control" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="province">Province</label>
+                            <select id="province" class="form-control" required>
+                                <option value="">Select Province</option>
+                                <option value="eastern-cape">Eastern Cape</option>
+                                <option value="free-state">Free State</option>
+                                <option value="gauteng">Gauteng</option>
+                                <option value="kwazulu-natal">KwaZulu-Natal</option>
+                                <option value="limpopo">Limpopo</option>
+                                <option value="mpumalanga">Mpumalanga</option>
+                                <option value="north-west">North West</option>
+                                <option value="northern-cape">Northern Cape</option>
+                                <option value="western-cape">Western Cape</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="region">Region</label>
+                            <select id="region" class="form-control" required disabled>
+                                <option value="">Select Region</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="city">City/Town/Village</label>
+                        <select id="city" class="form-control" required disabled>
+                            <option value="">Select City/Town/Village</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="resume">Upload Resume/CV</label>
+                        <input type="file" id="resume" class="form-control" accept=".pdf,.doc,.docx" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="employmentDate">Expected Employment Date</label>
+                        <input type="date" id="employmentDate" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="btn" style="width: 100%;">Start My AI Job Search - R499</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>CostByte</h3>
+                    <p>AI-powered job application platform for South Africa, helping job seekers find employment faster through automation and intelligence.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#apply">Get Started</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li>Email: info@costbyte.co.za</li>
+                        <li>Phone: +27 11 123 4567</li>
+                        <li>Johannesburg, South Africa</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 CostByte. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Province, Region, and City Data (Sample - in a real app, this would be more comprehensive)
+        const locationData = {
+            'eastern-cape': {
+                regions: {
+                    'east-london': ['East London', 'Mdantsane', 'Quigney'],
+                    'port-elizabeth': ['Port Elizabeth', 'Uitenhage', 'Despatch'],
+                    'grahamstown': ['Grahamstown', 'Alice', 'Fort Beaufort']
+                }
+            },
+            'gauteng': {
+                regions: {
+                    'johannesburg': ['Johannesburg', 'Sandton', 'Randburg', 'Roodepoort'],
+                    'pretoria': ['Pretoria', 'Centurion', 'Soshanguve'],
+                    'ekurhuleni': ['Alberton', 'Boksburg', 'Benoni', 'Kempton Park']
+                }
+            },
+            'western-cape': {
+                regions: {
+                    'cape-town': ['Cape Town', 'Bellville', 'Khayelitsha', 'Mitchells Plain'],
+                    'stellenbosch': ['Stellenbosch', 'Franschhoek', 'Paarl'],
+                    'george': ['George', 'Mossel Bay', 'Knysna']
+                }
+            }
+            // Other provinces would be added here
+        };
+
+        // Populate regions based on selected province
+        const provinceSelect = document.getElementById('province');
+        const regionSelect = document.getElementById('region');
+        const citySelect = document.getElementById('city');
+
+        provinceSelect.addEventListener('change', function() {
+            const province = this.value;
+            
+            // Reset and enable region select
+            regionSelect.innerHTML = '<option value="">Select Region</option>';
+            regionSelect.disabled = !province;
+            
+            // Reset city select
+            citySelect.innerHTML = '<option value="">Select City/Town/Village</option>';
+            citySelect.disabled = true;
+            
+            if (province && locationData[province]) {
+                regionSelect.disabled = false;
+                
+                // Populate regions
+                for (const region in locationData[province].regions) {
+                    const option = document.createElement('option');
+                    option.value = region;
+                    option.textContent = region.charAt(0).toUpperCase() + region.slice(1).replace('-', ' ');
+                    regionSelect.appendChild(option);
+                }
+            }
+        });
+
+        // Populate cities based on selected region
+        regionSelect.addEventListener('change', function() {
+            const province = provinceSelect.value;
+            const region = this.value;
+            
+            // Reset and enable city select
+            citySelect.innerHTML = '<option value="">Select City/Town/Village</option>';
+            citySelect.disabled = !region;
+            
+            if (province && region && locationData[province] && locationData[province].regions[region]) {
+                citySelect.disabled = false;
+                
+                // Populate cities
+                locationData[province].regions[region].forEach(city => {
+                    const option = document.createElement('option');
+                    option.value = city.toLowerCase().replace(' ', '-');
+                    option.textContent = city;
+                    citySelect.appendChild(option);
+                });
+            }
+        });
+
+        // Form submission
+        document.getElementById('jobApplicationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // In a real application, this would connect to backend services
+            // For demo purposes, we'll just show an alert
+            alert('Thank you for your application! Our AI will now process your resume and begin searching for matching job opportunities. You will receive a confirmation email shortly.');
+            
+            // Reset form
+            this.reset();
+            regionSelect.disabled = true;
+            citySelect.disabled = true;
+        });
+    </script>
+</body>
+</html>
